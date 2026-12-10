@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIMATE EXOTICS | Especialistas en Primates Certificados</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes Inter y Fraunces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        jungle: '#1B4332',
+                        leaf: '#2D6A4F',
+                        amberWarm: '#D97706',
+                        cream: '#FAF8F5',
+                        bark: '#231F20'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-bark font-sans antialiased selection:bg-leaf selection:text-white">
+
+    <!-- Barra de anuncios legales y bienestar -->
+    <div class="bg-jungle text-emerald-50 text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
+        Criadores autorizados con certificación CITES y Núcleo Zoológico | Transporte veterinario especializado incluido
+    </div>
+
+    <!-- Navegación Principal -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2.5 group">
+                    <span class="w-9 h-9 rounded-full bg-jungle text-amber-400 flex items-center justify-center group-hover:scale-105 transition-transform shadow-sm">
+                        <i data-lucide="paw-print" class="w-5 h-5"></i>
+                    </span>
+                    <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-jungle">PRIMATE EXOTICS</span>
+                </a>
+
+                <!-- Enlaces Desktop -->
+                <nav class="hidden md:flex space-x-8 text-sm font-medium text-stone-600">
+                    <a href="#catalogo" class="hover:text-leaf transition-colors">Ejemplares Disponibles</a>
+                    <a href="#especies" class="hover:text-leaf transition-colors">Especies</a>
+                    <a href="#bienestar" class="hover:text-leaf transition-colors">Cuidados y Legalidad</a>
+                    <button onclick="openCareGuide()" class="hover:text-leaf transition-colors">Requisitos de Hábitat</button>
+                </nav>
+
+                <!-- Acciones -->
+                <div class="flex items-center space-x-3">
+                    <!-- Botón Reserva / Cesta -->
+                    <button onclick="toggleCart()" class="relative p-3 rounded-full hover:bg-stone-200/70 transition-colors focus:outline-none" aria-label="Abrir reservas">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 text-jungle"></i>
+                        <span id="cart-badge" class="absolute top-1 right-1 bg-amberWarm text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center transform scale-0 transition-transform duration-200">0</span>
+                    </button>
+                    <!-- Menú Móvil -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-3 rounded-full hover:bg-stone-200/70 transition-colors" aria-label="Menú">
+                        <i data-lucide="menu" class="w-5 h-5 text-jungle"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-stone-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#catalogo" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-bark hover:text-leaf">Ejemplares Disponibles</a>
+            <a href="#especies" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-bark hover:text-leaf">Especies</a>
+            <a href="#bienestar" onclick="toggleMobileMenu()" class="block py-2 text-base font-medium text-bark hover:text-leaf">Cuidados y Legalidad</a>
+            <button onclick="toggleMobileMenu(); openCareGuide();" class="block w-full text-left py-2 text-base font-medium text-bark hover:text-leaf">Requisitos de Hábitat</button>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section class="relative overflow-hidden py-12 sm:py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Texto Hero -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-emerald-900/10 text-jungle text-xs font-semibold uppercase tracking-widest">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-leaf"></i> Cría Responsable en Cautividad
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-bark">
+                        Compañeros extraordinarios con <span class="italic text-leaf">bienestar garantizado</span>.
+                    </h1>
+                    <p class="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Especialistas en primates de pequeño y mediano porte nacidos en nuestro centro. Todos nuestros monos se entregan socializados, con microchip, cartilla veterinaria y documentación CITES en regla.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#catalogo" class="w-full sm:w-auto px-8 py-4 rounded-full bg-jungle text-white font-medium text-sm hover:bg-leaf transition-colors shadow-lg shadow-jungle/20 text-center">
+                            Ver Ejemplares Disponibles
+                        </a>
+                        <button onclick="openCareGuide()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-bark border border-stone-300 font-medium text-sm hover:border-jungle transition-colors text-center">
+                            Guía de Cuidados y Recintos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Imagen Hero -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] bg-stone-300">
+                        <img 
+                            src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Mono capuchino joven curioso en entorno natural" 
+                            onerror="this.src='https://placehold.co/800x1000/1B4332/FAF8F5?text=Primate+Exotics'"
+                            class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                        >
+                        <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg max-w-xs">
+                            <p class="text-xs font-semibold text-amberWarm uppercase tracking-wider">Camada Primavera 2026</p>
+                            <p class="font-serif text-base font-semibold text-bark">Tití Pigmeo y Capuchino Cariblanco</p>
+                            <p class="text-xs text-stone-500 mt-0.5">Socializados a mano • Documentación CITES</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías Rápidas / Especies -->
+    <section id="especies" class="py-12 bg-white border-y border-stone-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                <button onclick="filterCategory('todos')" class="group p-6 rounded-2xl bg-cream hover:bg-jungle hover:text-white transition-all text-left border border-stone-200/50">
+                    <i data-lucide="paw-print" class="w-6 h-6 mb-3 text-leaf group-hover:text-amber-400"></i>
+                    <h3 class="font-semibold text-base">Todos los Primates</h3>
+                    <p class="text-xs opacity-75 mt-1">Ejemplares y hábitats</p>
+                </button>
+                <button onclick="filterCategory('titi')" class="group p-6 rounded-2xl bg-cream hover:bg-jungle hover:text-white transition-all text-left border border-stone-200/50">
+                    <i data-lucide="feather" class="w-6 h-6 mb-3 text-leaf group-hover:text-amber-400"></i>
+                    <h3 class="font-semibold text-base">Titíes y Tamarinos</h3>
+                    <p class="text-xs opacity-75 mt-1">Pequeño porte (150g - 500g)</p>
+                </button>
+                <button onclick="filterCategory('capuchino')" class="group p-6 rounded-2xl bg-cream hover:bg-jungle hover:text-white transition-all text-left border border-stone-200/50">
+                    <i data-lucide="sparkles" class="w-6 h-6 mb-3 text-leaf group-hover:text-amber-400"></i>
+                    <h3 class="font-semibold text-base">Capuchinos y Ardilla</h3>
+                    <p class="text-xs opacity-75 mt-1">Alta inteligencia y sociabilidad</p>
+                </button>
+                <button onclick="filterCategory('habitat')" class="group p-6 rounded-2xl bg-cream hover:bg-jungle hover:text-white transition-all text-left border border-stone-200/50">
+                    <i data-lucide="trees" class="w-6 h-6 mb-3 text-leaf group-hover:text-amber-400"></i>
+                    <h3 class="font-semibold text-base">Recintos y Nutrición</h3>
+                    <p class="text-xs opacity-75 mt-1">Aviarios y dieta especializada</p>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Ejemplares y Hábitats -->
+    <section id="catalogo" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Encabezado y Filtros -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-bark">Ejemplares y Equipamiento</h2>
+                    <p class="text-stone-600 mt-2 text-sm sm:text-base">Elige sexo o configuración y añade tu solicitud de reserva certificada.</p>
+                </div>
+
+                <!-- Botones de Filtro -->
+                <div id="filter-buttons" class="flex flex-wrap gap-2">
+                    <button data-filter="todos" onclick="filterCategory('todos')" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium bg-jungle text-white transition-all">
+                        Todos
+                    </button>
+                    <button data-filter="titi" onclick="filterCategory('titi')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-stone-700 hover:bg-stone-200 transition-all">
+                        Titíes y Tamarinos
+                    </button>
+                    <button data-filter="capuchino" onclick="filterCategory('capuchino')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-stone-700 hover:bg-stone-200 transition-all">
+                        Capuchinos y Ardilla
+                    </button>
+                    <button data-filter="habitat" onclick="filterCategory('habitat')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium bg-white text-stone-700 hover:bg-stone-200 transition-all">
+                        Hábitats y Dieta
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Los ejemplares se renderizan dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Bienestar y Legalidad -->
+    <section id="bienestar" class="py-16 sm:py-24 bg-jungle text-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Compromiso Ético y Legal</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                        Cría ética con trazabilidad completa y asesoramiento veterinario de por vida.
+                    </h2>
+                    <p class="text-emerald-100/80 leading-relaxed text-sm sm:text-base">
+                        Los primates son animales extraordinariamente inteligentes que requieren enriquecimiento ambiental, dietas equilibradas y espacio vertical. Antes de formalizar cada entrega, verificamos las instalaciones del futuro hogar y tramitamos toda la documentación legal.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                        <div class="p-5 rounded-2xl bg-white/10 border border-white/15">
+                            <h4 class="font-semibold text-white mb-1">Certificación CITES</h4>
+                            <p class="text-xs text-emerald-100/75">Documento oficial de cría en cautividad, microchip ISO y pasaporte sanitario.</p>
+                        </div>
+                        <div class="p-5 rounded-2xl bg-white/10 border border-white/15">
+                            <h4 class="font-semibold text-white mb-1">Socialización Temprana</h4>
+                            <p class="text-xs text-emerald-100/75">Criados en ambiente familiar y con congéneres para un carácter equilibrado y dócil.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="rounded-3xl overflow-hidden shadow-2xl aspect-video lg:aspect-[4/3]">
+                    <img 
+                        src="https://images.unsplash.com/photo-1463852247062-1bbca38f7805?auto=format&fit=crop&w=1000&q=80" 
+                        alt="Primate descansando en rama natural"
+                        onerror="this.src='https://placehold.co/800x600/2D6A4F/FAF8F5?text=Bienestar+Animal'"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-cream border-t border-stone-200 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-stone-200">
+                <div class="md:col-span-2 space-y-4">
+                    <span class="font-serif text-2xl font-semibold text-jungle">PRIMATE EXOTICS</span>
+                    <p class="text-sm text-stone-600 max-w-sm">
+                        Núcleo Zoológico autorizado especializado en primates exóticos nacidos en cautividad, recintos a medida y nutrición especializada.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-bark mb-4">Información</h4>
+                    <ul class="space-y-2.5 text-sm text-stone-600">
+                        <li><button onclick="openCareGuide()" class="hover:text-leaf transition-colors">Requisitos de Hábitat</button></li>
+                        <li><a href="#bienestar" class="hover:text-leaf transition-colors">Documentación CITES</a></li>
+                        <li><a href="#catalogo" class="hover:text-leaf transition-colors">Transporte Veterinario</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-bark mb-4">Avisos de Camadas</h4>
+                    <form onsubmit="handleNewsletter(event)" class="flex flex-col sm:flex-row gap-2">
+                        <input type="email" required placeholder="Tu correo electrónico" class="w-full px-4 py-2.5 rounded-full bg-white border border-stone-300 text-sm focus:outline-none focus:border-leaf">
+                        <button type="submit" class="px-5 py-2.5 rounded-full bg-jungle text-white text-sm font-medium hover:bg-leaf transition-colors shrink-0">
+                            Suscribir
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500 gap-4">
+                <p>&copy; 2026 Primate Exotics S.L. Núcleo Zoológico Autorizado.</p>
+                <p>Comprometidos con la tenencia responsable y la conservación.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer Lateral de Reservas / Cesta -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cabecera -->
+        <div class="p-6 border-b border-stone-200 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="clipboard-list" class="w-5 h-5 text-leaf"></i>
+                <h3 class="font-serif text-xl font-semibold">Tu Reserva</h3>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-stone-100 transition-colors" aria-label="Cerrar panel">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Lista de Artículos / Ejemplares -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Renderizado dinámico -->
+        </div>
+
+        <!-- Resumen y Formalización -->
+        <div class="p-6 border-t border-stone-200 bg-cream space-y-4">
+            <div class="flex justify-between text-sm text-stone-600">
+                <span>Transporte Veterinario Climatizado</span>
+                <span id="cart-shipping">Incluido</span>
+            </div>
+            <div class="flex justify-between text-lg font-semibold text-bark">
+                <span>Total Estimado</span>
+                <span id="cart-total">0,00 €</span>
+            </div>
+            <button onclick="checkout()" id="checkout-btn" class="w-full py-4 rounded-full bg-jungle text-white font-medium text-sm hover:bg-leaf transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+                Solicitar Reserva y Verificación
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal Guía de Hábitat y Cuidados -->
+    <div id="care-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeCareGuide()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-stone-100">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <h3 class="font-serif text-2xl font-semibold text-jungle mb-2">Requisitos de Hábitat por Especie</h3>
+            <p class="text-sm text-stone-600 mb-6">Para garantizar su salud física y mental, cada especie requiere dimensiones mínimas y temperatura controlada (22°C - 28°C).</p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-stone-200 text-stone-500">
+                            <th class="py-3 font-medium">Especie</th>
+                            <th class="py-3 font-medium">Recinto Mínimo</th>
+                            <th class="py-3 font-medium">Dieta Base</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-100">
+                        <tr><td class="py-3 font-semibold">Tití Pigmeo / Común</td><td>1.5 x 1.0 x 2.0 m</td><td>Goma arábiga, insectos, fruta</td></tr>
+                        <tr><td class="py-3 font-semibold">Tamarino Emperador</td><td>2.0 x 1.5 x 2.2 m</td><td>Pienso primate, néctar, fruta</td></tr>
+                        <tr><td class="py-3 font-semibold">Mono Ardilla</td><td>3.0 x 2.0 x 2.5 m</td><td>Insectos, fruta baja en azúcar</td></tr>
+                        <tr><td class="py-3 font-semibold">Capuchino Cariblanco</td><td>4.0 x 3.0 x 3.0 m</td><td>Omnívora equilibrada + forrajeo</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-jungle text-white px-6 py-3.5 rounded-full shadow-xl text-sm font-medium flex items-center space-x-2 opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
+        <span id="toast-message">Añadido a tu reserva</span>
+    </div>
+
+    <script>
+        // Base de datos de ejemplares y hábitats
+        const products = [
+            {
+                id: 1,
+                name: "Tití Pigmeo (Cebuella pygmaea)",
+                category: "titi",
+                price: 1850.00,
+                details: "Edad: 4 meses • Peso adulto: ~130g • CITES II",
+                badge: "Muy Dócil",
+                optionsLabel: "Sexo:",
+                options: ["Macho", "Hembra", "Pareja"],
+                image: "https://images.unsplash.com/photo-1615826932727-ed9f182ac67e?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x750/2D6A4F/FFFFFF?text=Titi+Pigmeo"
+            },
+            {
+                id: 2,
+                name: "Mono Capuchino Cariblanco",
+                category: "capuchino",
+                price: 3400.00,
+                details: "Edad: 5 meses • Alta inteligencia • Socializado",
+                badge: "CITES Certificado",
+                optionsLabel: "Sexo:",
+                options: ["Macho", "Hembra"],
+                image: "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x750/1B4332/FFFFFF?text=Mono+Capuchino"
+            },
+            {
+                id: 3,
+                name: "Mono Ardilla (Saimiri sciureus)",
+                category: "capuchino",
+                price: 2600.00,
+                details: "Edad: 5 meses • Muy activo y juguetón • CITES II",
+                badge: "Camada 2026",
+                optionsLabel: "Sexo:",
+                options: ["Macho", "Hembra"],
+                image: "https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x750/D97706/FFFFFF?text=Mono+Ardilla"
+            },
+            {
+                id: 4,
+                name: "Tití de Pincel Blanco (Callithrix jacchus)",
+                category: "titi",
+                price: 1450.00,
+                details: "Edad: 3.5 meses • Criado a mano • Microchip",
+                badge: "",
+                optionsLabel: "Sexo:",
+                options: ["Macho", "Hembra", "Pareja"],
+                image: "https://images.unsplash.com/photo-1589656966895-2f33e7653819?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x750/40916C/FFFFFF?text=Titi+Pincel+Blanco"
+            },
+            {
+                id: 5,
+                name: "Aviario Interior/Exterior Modular XL",
+                category: "habitat",
+                price: 890.00,
+                details: "Acero inoxidable • 200x120x210 cm • Ramas naturales",
+                badge: "Recomendado",
+                optionsLabel: "Acabado:",
+                options: ["Antracita", "Verde Bosque"],
+                image: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x750/231F20/FFFFFF?text=Aviario+Modular+XL"
+            },
+            {
+                id: 6,
+                name: "Pack Nutrición Completa (3 Meses)",
+                category: "habitat",
+                price: 135.00,
+                details: "Pienso específico primates, goma arábiga y vitaminas D3",
+                badge: "",
+                optionsLabel: "Fórmula:",
+                options: ["Titíes", "Capuchinos"],
+                image: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=700&q=80",
+                fallback: "https://placehold.co/600x750/52B788/FFFFFF?text=Pack+Nutricion"
+            }
+        ];
+
+        // Estado de la aplicación
+        let cart = [];
+        let selectedOptions = {};
+        let currentFilter = 'todos';
+
+        // Inicializar opción por defecto
+        products.forEach(p => selectedOptions[p.id] = p.options[0]);
+
+        // Renderizar tarjetas
+        function renderProducts(filter = 'todos') {
+            const grid = document.getElementById('products-grid');
+            const filtered = filter === 'todos' 
+                ? products 
+                : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(product => {
+                const currentOpt = selectedOptions[product.id] || product.options[0];
+                return `
+                <article class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200/70 flex flex-col">
+                    <!-- Imagen -->
+                    <div class="relative aspect-[4/5] bg-stone-200 overflow-hidden">
+                        <img 
+                            src="${product.image}" 
+                            alt="${product.name}"
+                            onerror="this.src='${product.fallback}'"
+                            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        >
+                        ${product.badge ? `
+                            <span class="absolute top-4 left-4 bg-white/95 backdrop-blur-xs text-jungle text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-xs">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- Información -->
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h3 class="font-serif text-xl font-semibold text-bark leading-snug">${product.name}</h3>
+                                <span class="font-semibold text-lg text-leaf shrink-0">${product.price.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €</span>
+                            </div>
+                            <p class="text-xs text-stone-500 mt-1.5">${product.details}</p>
+                        </div>
+
+                        <!-- Selector y Botón Reservar -->
+                        <div class="space-y-3 pt-3 border-t border-stone-100">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-medium text-stone-500 uppercase tracking-wider">${product.optionsLabel}</span>
+                                <div class="flex flex-wrap gap-1.5 justify-end">
+                                    ${product.options.map(opt => `
+                                        <button 
+                                            onclick="selectOption(${product.id}, '${opt}')"
+                                            class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                                                currentOpt === opt 
+                                                ? 'bg-jungle text-white shadow-xs' 
+                                                : 'bg-cream text-stone-700 hover:bg-stone-200'
+                                            }"
+                                        >
+                                            ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <button 
+                                onclick="addToCart(${product.id})"
+                                class="w-full py-3.5 px-4 rounded-full bg-cream hover:bg-jungle text-bark hover:text-white font-medium text-sm transition-colors flex items-center justify-center space-x-2 border border-stone-200 hover:border-jungle"
+                            >
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                <span>Añadir a solicitud</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Filtrar por categoría
+        function filterCategory(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-white', 'text-stone-700', 'hover:bg-stone-200');
+                    btn.classList.add('bg-jungle', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-stone-700', 'hover:bg-stone-200');
+                    btn.classList.remove('bg-jungle', 'text-white');
+                }
+            });
+
+            renderProducts(category);
+            
+            const catalogEl = document.getElementById('catalogo');
+            if (window.scrollY < catalogEl.offsetTop - 100) {
+                catalogEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Seleccionar opción
+        function selectOption(productId, option) {
+            selectedOptions[productId] = option;
+            renderProducts(currentFilter);
+        }
+
+        // Añadir a la reserva
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const option = selectedOptions[productId] || product.options[0];
+            const itemKey = `${productId}-${option}`;
+
+            const existingItem = cart.find(item => item.key === itemKey);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    fallback: product.fallback,
+                    option: option,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            showToast(`Añadido: ${product.name} (${option})`);
+        }
+
+        // Cambiar cantidad
+        function updateQuantity(key, delta) {
+            const index = cart.findIndex(item => item.key === key);
+            if (index === -1) return;
+
+            cart[index].quantity += delta;
+            if (cart[index].quantity <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Actualizar interfaz del drawer
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            badge.textContent = totalItems;
+            if (totalItems > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.add('scale-0');
+                badge.classList.remove('scale-100');
+            }
+
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center text-stone-400 py-12">
+                        <i data-lucide="paw-print" class="w-12 h-12 mb-3 opacity-40"></i>
+                        <p class="font-medium text-stone-600">No hay reservas seleccionadas</p>
+                        <p class="text-xs mt-1">Explora nuestros ejemplares certificados y equipamiento.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+                totalEl.textContent = '0,00 €';
+            } else {
+                checkoutBtn.disabled = false;
+                totalEl.textContent = `${subtotal.toLocaleString('es-ES', { minimumFractionDigits: 2 })} €`;
+
+                itemsContainer.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 p-3 rounded-2xl bg-cream border border-stone-200/60">
+                        <img src="${item.image}" onerror="this.src='${item.fallback}'" alt="${item.name}" class="w-20 h-24 object-cover rounded-xl bg-stone-200 shrink-0">
+                        <div class="flex-1 flex flex-col justify-between">
+                            <div>
+                                <h4 class="font-medium text-sm text-bark leading-tight">${item.name}</h4>
+                                <p class="text-xs text-stone-500 mt-0.5">Selección: <strong class="text-jungle">${item.option}</strong></p>
+                            </div>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="flex items-center space-x-2 bg-white rounded-full px-2 py-1 border border-stone-200">
+                                    <button onclick="updateQuantity('${item.key}', -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-bark">-</button>
+                                    <span class="text-xs font-semibold w-4 text-center">${item.quantity}</span>
+                                    <button onclick="updateQuantity('${item.key}', 1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-bark">+</button>
+                                </div>
+                                <span class="font-semibold text-sm text-bark">${(item.price * item.quantity).toLocaleString('es-ES', { minimumFractionDigits: 2 })} €</span>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        // Abrir / Cerrar Drawer
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Formalizar solicitud
+        function checkout() {
+            cart = [];
+            updateCartUI();
+            toggleCart();
+            showToast('¡Solicitud registrada! Nuestro equipo veterinario te contactará.');
+        }
+
+        // Menú móvil
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // Modal Guía de Hábitat
+        function openCareGuide() {
+            const modal = document.getElementById('care-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCareGuide() {
+            const modal = document.getElementById('care-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Newsletter
+        function handleNewsletter(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('¡Suscripción activada! Te avisaremos de nuevas camadas.');
+        }
+
+        // Toast
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3500);
+        }
+
+        // Inicialización
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
